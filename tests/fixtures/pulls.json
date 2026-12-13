@@ -1,0 +1,42 @@
+[
+  {
+    "number": 1,
+    "state": "open",
+    "title": "Add dark mode",
+    "html_url": "https://github.com/example/demo/pull/1",
+    "created_at": "-10d",
+    "requested_reviewers": [{"login": "alice"}]
+  },
+  {
+    "number": 2,
+    "state": "open",
+    "title": "Fix flaky test",
+    "html_url": "https://github.com/example/demo/pull/2",
+    "created_at": "-1d",
+    "requested_reviewers": [{"login": "bob"}]
+  },
+  {
+    "number": 3,
+    "state": "open",
+    "title": "Update docs",
+    "html_url": "https://github.com/example/demo/pull/3",
+    "created_at": "-5d",
+    "requested_reviewers": []
+  },
+  {
+    "number": 4,
+    "state": "open",
+    "title": "Tweak copy",
+    "html_url": "https://github.com/example/demo/pull/4",
+    "created_at": "-1d",
+    "requested_reviewers": []
+  },
+  {
+    "number": 5,
+    "state": "open",
+    "title": "Refactor parser",
+    "html_url": "https://github.com/example/demo/pull/5",
+    "created_at": "-10d",
+    "requested_reviewers": [{"login": "carol"}]
+  }
+]

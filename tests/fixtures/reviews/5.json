@@ -1,0 +1,8 @@
+[
+  {
+    "id": 9001,
+    "state": "APPROVED",
+    "submitted_at": "-1d",
+    "user": {"login": "carol"}
+  }
+]

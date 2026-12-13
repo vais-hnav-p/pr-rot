@@ -1,0 +1,36 @@
+name: pr-rot example
+
+on:
+  schedule:
+    - cron: '0 9 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Flag rotting PRs
+        id: pr-rot
+        uses: ./
+        with:
+          repo: ${{ github.repository }}
+          token: ${{ secrets.GITHUB_TOKEN }}
+          stale-days: '3'
+          review-stale-days: '2'
+          comment: 'true'
+
+      - name: Report
+        run: echo "rotting PRs: ${{ steps.pr-rot.outputs.count }}"

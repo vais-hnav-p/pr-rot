@@ -1,0 +1,53 @@
+name: 'pr-rot'
+description: 'Flag aging pull requests and nudge reviewers before they rot.'
+author: 'vais-hnav-p'
+
+inputs:
+  repo:
+    description: 'Repository to scan, as owner/name'
+    required: true
+  token:
+    description: 'GitHub token with pull-requests: write (for commenting)'
+    required: true
+  stale-days:
+    description: 'Days of total silence before a PR counts as rotting'
+    required: false
+    default: '3'
+  review-stale-days:
+    description: 'Days before review/comment activity counts as stale'
+    required: false
+    default: '2'
+  comment:
+    description: 'Post a nudge comment on rotting PRs (true/false)'
+    required: false
+    default: 'false'
+
+outputs:
+  count:
+    description: 'Number of rotting PRs'
+    value: ${{ steps.scan.outputs.count }}
+
+runs:
+  using: composite
+  steps:
+    - name: Scan pull requests
+      id: scan
+      shell: bash
+      run: |
+        set +e
+        out=$(PYTHONPATH="${{ github.action_path }}" python -m pr_rot scan \
+          --repo "${{ inputs.repo }}" \
+          --token "${{ inputs.token }}" \
+          --stale-days "${{ inputs.stale-days }}" \
+          --review-stale-days "${{ inputs.review-stale-days }}" \
+          ${{ inputs.comment == 'true' && '--comment' || '' }} \
+          --json)
+        code=$?
+        set -e
+        if [ "$code" -eq 2 ]; then
+          exit 2
+        fi
+        printf '%s\n' "$out"
+        count=$(printf '%s' "$out" | python -c 'import json,sys; print(sum(1 for f in json.load(sys.stdin) if f["state_class"] == "rotting"))')
+        echo "count=$count" >> "$GITHUB_OUTPUT"
+        exit "$code"

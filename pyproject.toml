@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pr-rot"
+version = "1.0.0"
+description = "Flag aging pull requests and nudge reviewers before they rot."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "vais-hnav-p" }]
+keywords = ["github", "pull-request", "review", "github-action"]
+
+[tool.setuptools]
+packages = ["pr_rot"]
