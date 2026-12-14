@@ -12,7 +12,7 @@ from pr_rot.client import ApiError
 
 MARKER = "<!-- pr-rot -->"
 NUDGEABLE = ("rotting", "awaiting-review", "stale-discussion")
-FAILING = ("rotting", "awaiting-review")
+FAILING = ("rotting",)
 DAY = 86400
 
 
